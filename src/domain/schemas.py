@@ -11,11 +11,9 @@ class UserSchema(BaseModel):
 
 class MessageSchema(BaseModel):
     text: str
+    is_outgoing: bool
 
 
-class IncomingMessageSchema(MessageSchema):
-    from_user: UserSchema
-
-
-class OutgoingMessageSchema(MessageSchema):
+class OutMessageSchema(BaseModel):
+    text: str
     to_user: UserSchema
